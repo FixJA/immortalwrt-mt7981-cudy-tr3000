@@ -28,3 +28,27 @@ sed -i -e '/^IMG_PREFIX:=/i BUILD_DATE := $(shell date +%Y%m%d)' \
 
 # set ubi to 122M
 # sed -i 's/reg = <0x5c0000 0x7000000>;/reg = <0x5c0000 0x7a40000>;/' target/linux/mediatek/dts/mt7981b-cudy-tr3000-v1-ubootmod.dts
+
+# openwrt-tailscale 需要最新 golang 工具链
+rm -rf feeds/packages/lang/golang
+git clone https://github.com/sbwml/packages_lang_golang -b 26.x --single-branch --filter=blob:none feeds/packages/lang/golang
+wget -q https://github.com/upx/upx/releases/download/v5.1.1/upx-5.1.1-amd64_linux.tar.xz 
+tar -xf upx-5.1.1-amd64_linux.tar.xz
+mv upx-5.1.1-amd64_linux upx
+rm upx-5.1.1-amd64_linux.tar.xz
+
+mkdir -p files/etc/opkg
+mkdir -p files/etc/opkg/keys
+cat > files/etc/opkg/customfeeds.conf << 'EOF'
+# add your custom package feeds here
+#
+# src/gz example_feed_name http://www.example.com/path/to/files
+src/gz openwrt_tailscale https://gunanovo.github.io/openwrt-tailscale/aarch64_cortex-a53
+src/gz tailscale_community https://Tokisaki-Galaxy.github.io/luci-app-tailscale-community/all
+EOF
+
+wget -O files/etc/opkg/keys/openwrt-tailscale.pub \
+https://gunanovo.github.io/openwrt-tailscale/key-build.pub
+wget -O files/etc/opkg/keys/luci-app-tailscale-community.pub \
+https://Tokisaki-Galaxy.github.io/luci-app-tailscale-community/all/key-build.pub
+
