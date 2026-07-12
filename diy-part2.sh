@@ -32,6 +32,12 @@ sed -i -e '/^IMG_PREFIX:=/i BUILD_DATE := $(shell date +%Y%m%d)' \
 # openwrt-tailscale 需要最新 golang 工具链
 rm -rf feeds/packages/lang/golang
 git clone https://github.com/sbwml/packages_lang_golang -b 26.x --single-branch --filter=blob:none feeds/packages/lang/golang
+
+rm -rf feeds/luci/applications/luci-app-openclash
+git clone --depth=1 https://github.com/vernesong/OpenClash.git /tmp/openclash_src
+cp -r /tmp/openclash_src/luci-app-openclash feeds/luci/applications/luci-app-openclash
+rm -rf /tmp/openclash_src
+
 wget -q https://github.com/upx/upx/releases/download/v5.1.1/upx-5.1.1-amd64_linux.tar.xz 
 tar -xf upx-5.1.1-amd64_linux.tar.xz
 mv upx-5.1.1-amd64_linux upx
