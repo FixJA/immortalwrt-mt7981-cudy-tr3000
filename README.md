@@ -62,6 +62,10 @@ echo 1 > /sys/class/gpio/modem_power/value
 - luci-app-ttyd
 - luci-app-upnp
 - kmod-usb-net-cdc-ether
+- kmod-usb-net-cdc-ncm
+- kmod-usb-net-ipheth
+- usbmuxd
+- usbutils
 - kmod-usb-net-rndis
 - kmod-mtd-rw
 
